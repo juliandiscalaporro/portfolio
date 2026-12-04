@@ -292,6 +292,7 @@ export const projects: Project[] = [
       { src: "/images/projects/prototypage-satellite/cicsat-ouverture.jpg", caption: { fr: "CIC-SAT avec ses panneaux latéraux à moitié ouverts", en: "CIC-SAT with its side panels half open" } },
       { src: "/images/projects/prototypage-satellite/cicsat-interieur.jpg", caption: { fr: "CIC-SAT panneaux ouverts : instrument optique et équipements de la plateforme", en: "CIC-SAT with panels open: optical instrument and platform equipment" } },
       { src: "/images/projects/prototypage-satellite/cicsat-masse.jpg", caption: { fr: "CIC-SAT en mode Masse dans IDM-View : chaque équipement est coloré selon sa masse, de 0 à 11,8 kg", en: "CIC-SAT in IDM-View Mass mode: each piece of equipment is coloured by its mass, from 0 to 11.8 kg" } },
+      { src: "/images/projects/prototypage-satellite/cicsat-puissance.jpg", caption: { fr: "CIC-SAT en mode Puissance dans IDM-View, en mode système Acquisition : chaque équipement est coloré selon sa consommation, de 0 à 60 W", en: "CIC-SAT in IDM-View Power mode, Acquisition system mode: each piece of equipment is coloured by its consumption, from 0 to 60 W" } },
       { src: "/images/projects/prototypage-satellite/drone.jpg", caption: { fr: "Le drone du premier bureau d'études, pour prendre IDM-CIC en main", en: "The drone from the first design exercise, to get to grips with IDM-CIC" } },
     ],
   },
