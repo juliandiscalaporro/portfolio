@@ -287,6 +287,7 @@ export const projects: Project[] = [
     imageCredit: { fr: "Mon modèle du CubeSat EyeSat au-dessus de l'Europe, dans IDM-View", en: "My model of the EyeSat CubeSat above Europe, in IDM-View" },
     images: [
       { src: "/images/projects/prototypage-satellite/eyesat-eclate.jpg", caption: { fr: "Vue éclatée d'EyeSat : cartes électroniques, charge utile et panneaux de structure séparés", en: "Exploded view of EyeSat: electronic boards, payload and structure panels pulled apart" } },
+      { src: "/images/projects/prototypage-satellite/eyesat-masse.jpg", caption: { fr: "EyeSat éclaté en mode Masse dans IDM-View : chaque équipement est coloré selon sa masse, de 0 à 0,66 kg", en: "Exploded EyeSat in IDM-View Mass mode: each piece of equipment is coloured by its mass, from 0 to 0.66 kg" } },
       { src: "/images/projects/prototypage-satellite/eyesat-panneaux-replies.jpg", caption: { fr: "EyeSat avec ses panneaux solaires repliés", en: "EyeSat with its solar panels folded" } },
       { src: "/images/projects/prototypage-satellite/cicsat-afrique.jpg", caption: { fr: "Le satellite d'observation CIC-SAT au-dessus de l'Afrique du Nord, panneaux fermés", en: "The CIC-SAT observation satellite above North Africa, panels closed" } },
       { src: "/images/projects/prototypage-satellite/cicsat-ouverture.jpg", caption: { fr: "CIC-SAT avec ses panneaux latéraux à moitié ouverts", en: "CIC-SAT with its side panels half open" } },
