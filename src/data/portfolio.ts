@@ -268,8 +268,8 @@ export const projects: Project[] = [
     slug: "prototypage-satellite",
     title: { fr: "Prototypage de satellites en ingénierie concourante", en: "Satellite prototyping with concurrent engineering" },
     kind: { fr: "Bureau d'études, IDM-CIC", en: "Design office, IDM-CIC" },
-    period: { fr: "2026 – 2027", en: "2026 – 2027" },
-    status: "ongoing",
+    period: { fr: "Décembre 2026", en: "December 2026" },
+    status: "done",
     description: {
       fr: "Concevoir un satellite comme le font le CNES et l'ESA en phase 0/A : tous les sous-systèmes dans un même modèle partagé, mis à jour en même temps.",
       en: "Designing a satellite the way CNES and ESA do in phase 0/A: every subsystem in one shared model, updated at the same time.",
@@ -1562,7 +1562,7 @@ export const projectThemes: { id: string; title: T; slugs: string[] }[] = [
   {
     id: "conception",
     title: { fr: "Conception, production et gestion de projet", en: "Design, production and project management" },
-    slugs: ["production-aeronautique", "catia-2", "inconel-718", "prisma", "gestion-maintenance", "catia-1"],
+    slugs: ["prototypage-satellite", "production-aeronautique", "catia-2", "inconel-718", "prisma", "gestion-maintenance", "catia-1"],
   },
   {
     id: "modelisation",
