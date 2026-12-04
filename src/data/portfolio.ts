@@ -29,9 +29,9 @@ export const config = {
   // Ajoute ici le CV anglais quand il sera prêt : { fr: "...FR.pdf", en: "...EN.pdf" }
   cv: {
     fr: "/documents/cv/CV_Julian_DiscalaPorro_FR.pdf",
-    en: "/documents/cv/CV_Julian_DiscalaPorro_FR.pdf",
+    en: "/documents/cv/CV_Julian_DiscalaPorro_EN.pdf",
   },
-  cvIsTranslated: { fr: true, en: false },
+  cvIsTranslated: { fr: true, en: true },
 };
 
 // ─── Expérience professionnelle ────────────────────────────────────────────
