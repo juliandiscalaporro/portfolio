@@ -14,8 +14,8 @@ export const config = {
     en: "Final-year aerospace engineering student at IPSA, Space, Launchers and Satellites track",
   },
   intro: {
-    fr: "Je travaille sur les orbites : les prédire, les mesurer au télescope, les reconstruire. Après un stage à l'Observatoire de la Côte d'Azur, je cherche un stage de fin d'études en laboratoire d'astrophysique (février à août 2027), pour poursuivre en doctorat.",
-    en: "I work on orbits: predicting them, measuring them through a telescope, reconstructing them. After an internship at the Observatoire de la Côte d'Azur, I am looking for a final-year research internship in an astrophysics lab (February to August 2027), with a PhD in view.",
+    fr: "Je travaille sur les orbites : les prédire, les mesurer au télescope, les reconstruire. Après un premier stage à l'Observatoire de la Côte d'Azur, j'y retourne en mars 2027 pour mon stage de fin d'études au laboratoire Lagrange, sur les exoplanètes observées avec les instruments MATISSE et GRAVITY du VLTI, avec l'objectif de poursuivre en thèse.",
+    en: "I work on orbits: predicting them, measuring them through a telescope, reconstructing them. After a first internship at the Observatoire de la Côte d'Azur, I am going back there in March 2027 for my final-year internship at the Lagrange laboratory, on exoplanets observed with the MATISSE and GRAVITY instruments of the VLTI, with a PhD in view.",
   },
   email: "julian.discala-porro@ipsa.fr",
   github: "https://github.com/juliandiscalaporro",
@@ -178,13 +178,23 @@ export const projects: Project[] = [
         en: "Our project follows both leads. On one side, we add a Planet Nine to our numerical model of trans-Neptunian objects and test the stability and clustering of the orbits over millions of years (N-body simulation). On the other, we test whether the observed clustering can be explained by survey biases.",
       },
       {
-        fr: "Le projet vient de démarrer : la première étape a été une synthèse de treize articles, de Trujillo et Sheppard (2014) aux premiers résultats de l'observatoire Rubin (2026). Cette page sera complétée au fil de l'année.",
-        en: "The project has just started: the first step was a review of thirteen papers, from Trujillo and Sheppard (2014) to the first results of the Rubin Observatory (2026). This page will be updated through the year.",
+        fr: "Nous avons commencé par une synthèse de treize articles, de Trujillo et Sheppard (2014) aux premiers résultats de l'observatoire Rubin (2026). J'ai ensuite écrit notre propre code en Python : le Soleil, les quatre planètes géantes et la planète 9 suivent des ellipses fixes, et les objets lointains sont des particules sans masse, intégrées par un schéma de Runge-Kutta d'ordre 4. Compilé avec numba, il simule 100 millions d'années en quelques dizaines de minutes. Le pas de temps a été choisi par un test de convergence.",
+        en: "We started with a review of thirteen papers, from Trujillo and Sheppard (2014) to the first results of the Rubin Observatory (2026). I then wrote our own Python code: the Sun, the four giant planets and Planet Nine follow fixed ellipses, and the distant objects are massless particles, integrated with a fourth-order Runge-Kutta scheme. Compiled with numba, it simulates 100 million years in a few tens of minutes. The time step was chosen with a convergence test.",
+      },
+      {
+        fr: "Premier résultat, côté observations : en 2016, l'alignement reposait sur six objets et n'avait que 1,5 % de chances d'être dû au hasard. Avec les 32 objets à orbite fiable du catalogue du JPL de décembre 2026 (demi-grand axe au-delà de 250 UA), il n'est plus significatif : le hasard le produirait environ une fois sur cinq.",
+        en: "First result, on the observational side: in 2016 the clustering rested on six objects and had only a 1.5% chance of being random. With the 32 objects with reliable orbits in the December 2026 JPL catalogue (semi-major axis beyond 250 AU), it is no longer significant: chance would produce it about one time in five.",
+      },
+      {
+        fr: "Côté simulation, la planète 9 n'a pas d'effet visible sur les objets à 100 UA. Au-delà d'environ 250 UA, elle bloque l'orientation de la plupart des orbites, qui cessent de tourner. Sur les objets détachés connus suivis pendant 100 millions d'années, l'alignement actuel se disperse en 50 à 60 millions d'années sans planète 9, alors qu'il se maintient avec elle. Prochaine étape : tester si les biais des relevés suffisent à expliquer ce qu'on observe.",
+        en: "On the simulation side, Planet Nine has no visible effect on objects at 100 AU. Beyond about 250 AU, it locks the orientation of most orbits, which stop rotating. For the known detached objects followed over 100 million years, the present clustering fades within 50 to 60 million years without Planet Nine, while it holds with it. Next step: testing whether survey biases are enough to explain what we observe.",
       },
     ],
     facts: [
       { label: { fr: "Méthode", en: "Method" }, value: { fr: "Simulation N-corps, test de biais observationnels", en: "N-body simulation, observational bias testing" } },
       { label: { fr: "Point de départ", en: "Starting point" }, value: { fr: "Batygin & Brown (2016), Siraj, Chyba & Tremaine (2025)", en: "Batygin & Brown (2016), Siraj, Chyba & Tremaine (2025)" } },
+      { label: { fr: "Données", en: "Data" }, value: { fr: "Catalogue JPL : 8 455 objets au-delà de 30 UA", en: "JPL catalogue: 8,455 objects beyond 30 AU" } },
+      { label: { fr: "Planète 9 simulée", en: "Simulated Planet Nine" }, value: { fr: "6,2 masses terrestres (Brown & Batygin 2021)", en: "6.2 Earth masses (Brown & Batygin 2021)" } },
     ],
     tags: tg("Python", "N-corps|N-body", "TNO", "mécanique céleste|celestial mechanics"),
     image: "/images/projects/pmi/orbites-lointaines.jpg",
@@ -200,6 +210,166 @@ export const projects: Project[] = [
           en: "The four sednoids known in 2025, including 2023 KQ14. Image: Nrco0e, Wikimedia Commons, CC BY-SA 4.0",
         },
       },
+      { src: "/images/projects/pmi/comparaison-2016.jpg", caption: { fr: "Orientation des orbites au-delà de 250 UA : les six objets de 2016 (étoiles rouges) et le catalogue actuel (points bleus)", en: "Orbit orientation beyond 250 AU: the six objects of 2016 (red stars) and today's catalogue (blue dots)" } },
+      { src: "/images/projects/pmi/nuage-varpi.jpg", caption: { fr: "Orientation de six orbites test sur 100 millions d'années, sans (en haut) et avec la planète 9 (en bas), pour quatre demi-grands axes", en: "Orientation of six test orbits over 100 million years, without (top) and with Planet Nine (bottom), for four semi-major axes" } },
+      { src: "/images/projects/pmi/regroupement-100myr.jpg", caption: { fr: "Degré d'alignement des objets détachés connus au fil du temps : avec la planète 9 (rouge), il se maintient", en: "Clustering of the known detached objects over time: with Planet Nine (red), it holds" } },
+    ],
+  },
+  {
+    slug: "microjet",
+    title: { fr: "Microjet 200 en CFD", en: "Microjet 200 in CFD" },
+    kind: { fr: "Projet de CFD, STAR-CCM+", en: "CFD project, STAR-CCM+" },
+    period: { fr: "2026 – 2027", en: "2026 – 2027" },
+    status: "ongoing",
+    description: {
+      fr: "Simuler un avion complet en vol, le Microjet 200, pour retrouver sa portance, son décrochage et l'effet du sol à l'atterrissage.",
+      en: "Simulating a complete aircraft in flight, the Microjet 200, to recover its lift, its stall and the ground effect at landing.",
+    },
+    content: [
+      {
+        fr: "Le Microjet 200 est un biplace d'entraînement français à empennage en V, qui a fait son premier vol en 1980 à 220 km/h et 1 000 m d'altitude. J'ai redessiné l'avion sous CATIA V5 à partir de ses plans, puis je l'ai placé dans STAR-CCM+, dans une demi-sphère de 60 m de rayon. Comme l'écoulement est symétrique, je ne calcule que la moitié de l'avion : 0,8 million de mailles polyédriques, avec dix couches de prismes le long des parois pour la couche limite.",
+        en: "The Microjet 200 is a French two-seat trainer with a V-tail, which first flew in 1980 at 220 km/h and 1,000 m altitude. I redrew the aircraft in CATIA V5 from its drawings, then placed it in STAR-CCM+, in a 60 m radius half-sphere. Since the flow is symmetric, I only compute half of the aircraft: 0.8 million polyhedral cells, with ten prism layers along the walls for the boundary layer.",
+      },
+      {
+        fr: "Neuf calculs RANS (modèle k-ω SST) balaient l'incidence de −4° à 16° et la vitesse de 150 à 463 km/h. Toute la mise en données est automatisée par des macros Java, et chaque cas repart du précédent. Passer en demi-modèle et en calcul parallèle a divisé le temps par itération par trois : les neuf cas tournent en 4 h environ.",
+        en: "Nine RANS computations (k-ω SST model) sweep the angle of attack from −4° to 16° and the speed from 150 to 463 km/h. The whole setup is automated with Java macros, and each case restarts from the previous one. Switching to a half model and parallel computing cut the time per iteration by three: the nine cases run in about 4 h.",
+      },
+      {
+        fr: "La pente de portance obtenue est à 4 % de la théorie de l'aile d'allongement fini. Le décrochage commence vers 15–16°, et la finesse maximale, environ 15, est atteinte vers 4°. À 220 km/h et 4°, l'avion porte 10 kN, soit à peu près son poids : le point de vol du premier vol est bien retrouvé. La deuxième partie, en cours, étudie l'effet de sol, avec un sol mobile placé à 3 m, 1 m puis 0,3 m sous l'avion.",
+        en: "The lift slope is within 4% of finite-wing theory. Stall begins around 15–16°, and the maximum lift-to-drag ratio, about 15, is reached near 4°. At 220 km/h and 4°, the aircraft produces 10 kN of lift, roughly its weight: the first-flight conditions are recovered. The second part, in progress, studies ground effect, with a moving ground placed 3 m, 1 m and then 0.3 m below the aircraft.",
+      },
+    ],
+    facts: [
+      { label: { fr: "Maillage", en: "Mesh" }, value: { fr: "0,8 million de mailles (demi-modèle)", en: "0.8 million cells (half model)" } },
+      { label: { fr: "Pente de portance", en: "Lift slope" }, value: { fr: "0,091 /° (5,2 /rad)", en: "0.091 /° (5.2 /rad)" } },
+      { label: { fr: "Finesse maximale", en: "Max lift-to-drag" }, value: { fr: "≈ 15, vers 4°", en: "≈ 15, near 4°" } },
+      { label: { fr: "CL maximal", en: "Max CL" }, value: { fr: "≈ 1,4, vers 15–16°", en: "≈ 1.4, near 15–16°" } },
+    ],
+    tags: tg("STAR-CCM+", "CFD", "RANS", "k-ω SST", "CATIA V5", "Java", "aérodynamique|aerodynamics"),
+    image: "/images/projects/microjet/cp-iso.jpg",
+    imageCredit: { fr: "Coefficient de pression sur l'avion à 4° et 220 km/h : la forte dépression à l'extrados de l'aile porte l'avion", en: "Pressure coefficient on the aircraft at 4° and 220 km/h: the strong suction on the upper wing carries the aircraft"  },
+    images: [
+      { src: "/images/projects/microjet/cl-alpha.jpg", caption: { fr: "Coefficient de portance en fonction de l'incidence", en: "Lift coefficient versus angle of attack" } },
+      { src: "/images/projects/microjet/polaire.jpg", caption: { fr: "Polaire de l'avion à 220 km/h", en: "Aircraft drag polar at 220 km/h" } },
+      { src: "/images/projects/microjet/vitesse.jpg", caption: { fr: "Vitesse dans le plan de symétrie, 4° et 220 km/h", en: "Velocity in the symmetry plane, 4° and 220 km/h" } },
+      { src: "/images/projects/microjet/maillage.jpg", caption: { fr: "Maillage polyédrique autour du fuselage, avec les couches de prismes", en: "Polyhedral mesh around the fuselage, with the prism layers" } },
+    ],
+    documents: [
+      { name: { fr: "Rapport, partie I", en: "Report, part I (French)" }, url: "/documents/microjet/Rapport_microjet_partie1.pdf" },
+    ],
+  },
+  {
+    slug: "prototypage-satellite",
+    title: { fr: "Prototypage de satellites en ingénierie concourante", en: "Satellite prototyping with concurrent engineering" },
+    kind: { fr: "Bureau d'études, IDM-CIC", en: "Design office, IDM-CIC" },
+    period: { fr: "2026 – 2027", en: "2026 – 2027" },
+    status: "ongoing",
+    description: {
+      fr: "Concevoir un satellite comme le font le CNES et l'ESA en phase 0/A : tous les sous-systèmes dans un même modèle partagé, mis à jour en même temps.",
+      en: "Designing a satellite the way CNES and ESA do in phase 0/A: every subsystem in one shared model, updated at the same time.",
+    },
+    content: [
+      {
+        fr: "En ingénierie concourante, les spécialistes de la structure, de l'énergie, du contrôle d'attitude ou des télécommunications travaillent en parallèle sur la même base de données, au lieu de se passer le projet l'un après l'autre. Cette méthode, utilisée par l'ESA et le CNES pour les études de faisabilité, permet de voir tout de suite comment un choix sur un équipement change la masse, la puissance ou l'encombrement de l'ensemble.",
+        en: "In concurrent engineering, structure, power, attitude control and telecommunications specialists work in parallel on the same database, instead of handing the project over one after the other. This method, used by ESA and CNES for feasibility studies, shows straight away how a choice on one piece of equipment changes the mass, power or volume of the whole system.",
+      },
+      {
+        fr: "Nous utilisons IDM-CIC, l'outil développé avec le CNES, au fil de trois bureaux d'études de difficulté croissante. Le premier modélise un drone pour prendre l'outil en main. Le deuxième, CIC-SAT, construit un satellite d'observation complet, avec un instrument optique et une plateforme répartis en une dizaine de sous-systèmes. Le troisième, EyeSat, est un CubeSat dont la plateforme et la charge utile sont assemblées à partir d'un catalogue d'équipements pour CubeSat.",
+        en: "We use IDM-CIC, the tool developed with CNES, through three design exercises of increasing difficulty. The first models a drone to get to grips with the tool. The second, CIC-SAT, builds a complete observation satellite, with an optical instrument and a platform split into about ten subsystems. The third, EyeSat, is a CubeSat whose platform and payload are assembled from a catalogue of CubeSat equipment.",
+      },
+    ],
+    facts: [
+      { label: { fr: "Outil", en: "Tool" }, value: { fr: "IDM-CIC (CNES)", en: "IDM-CIC (CNES)" } },
+      { label: { fr: "Modèles", en: "Models" }, value: { fr: "Drone, CIC-SAT, CubeSat EyeSat", en: "Drone, CIC-SAT, EyeSat CubeSat" } },
+    ],
+    tags: tg("IDM-CIC", "ingénierie concourante|concurrent engineering", "ingénierie système|systems engineering", "CubeSat"),
+    image: "/images/projects/prototypage-satellite/eyesat_terre.jpg",
+    imageCredit: { fr: "Mon modèle du CubeSat EyeSat au-dessus de l'Europe, dans IDM-View", en: "My model of the EyeSat CubeSat above Europe, in IDM-View" },
+    images: [
+      { src: "/images/projects/prototypage-satellite/eyesat-eclate.jpg", caption: { fr: "Vue éclatée d'EyeSat : cartes électroniques, charge utile et panneaux de structure séparés", en: "Exploded view of EyeSat: electronic boards, payload and structure panels pulled apart" } },
+      { src: "/images/projects/prototypage-satellite/eyesat-panneaux-replies.jpg", caption: { fr: "EyeSat avec ses panneaux solaires repliés", en: "EyeSat with its solar panels folded" } },
+      { src: "/images/projects/prototypage-satellite/cicsat-afrique.jpg", caption: { fr: "Le satellite d'observation CIC-SAT au-dessus de l'Afrique du Nord, panneaux fermés", en: "The CIC-SAT observation satellite above North Africa, panels closed" } },
+      { src: "/images/projects/prototypage-satellite/cicsat-ouverture.jpg", caption: { fr: "CIC-SAT avec ses panneaux latéraux à moitié ouverts", en: "CIC-SAT with its side panels half open" } },
+      { src: "/images/projects/prototypage-satellite/cicsat-interieur.jpg", caption: { fr: "CIC-SAT panneaux ouverts : instrument optique et équipements de la plateforme", en: "CIC-SAT with panels open: optical instrument and platform equipment" } },
+    ],
+  },
+  {
+    slug: "mission-venus",
+    title: { fr: "Une sonde vers Vénus en propulsion électrique", en: "An electric-propulsion probe to Venus" },
+    kind: { fr: "Projet Conception of a space mission", en: "Conception of a space mission project" },
+    period: { fr: "2026 – 2027", en: "2026 – 2027" },
+    status: "ongoing",
+    description: {
+      fr: "Concevoir la trajectoire d'une sonde qui rejoint Vénus avec un moteur ionique : peu de poussée, beaucoup de patience, et un rendez-vous à ne pas manquer.",
+      en: "Designing the trajectory of a probe that reaches Venus with an ion engine: little thrust, a lot of patience, and a rendezvous not to miss.",
+    },
+    content: [
+      {
+        fr: "Un moteur électrique pousse quelques centaines de millinewtons, mais avec une vitesse d'éjection environ dix fois plus grande qu'un moteur chimique : il consomme très peu d'ergols, mais il doit pousser pendant des mois. La trajectoire n'est plus une suite de manœuvres instantanées, c'est une spirale qu'il faut intégrer pas à pas.",
+        en: "An electric thruster pushes a few hundred millinewtons, but with an exhaust velocity about ten times that of a chemical engine: it uses very little propellant, but it must thrust for months. The trajectory is no longer a series of instantaneous burns, it is a spiral that has to be integrated step by step.",
+      },
+      {
+        fr: "Nous avons écrit la chaîne de calcul en Python, en trois étapes. D'abord une référence impulsive : un diagramme porkchop, calculé par la résolution du problème de Lambert, donne les fenêtres de tir et le coût d'un transfert classique. Ensuite la croisière à poussée faible entre la Terre et Vénus, avec la masse qui diminue et la recherche d'une date de départ qui amène la sonde au rendez-vous avec la planète. Enfin la capture, une spirale descendante autour de Vénus jusqu'à l'orbite scientifique.",
+        en: "We wrote the computation chain in Python, in three steps. First an impulsive reference: a porkchop plot, computed by solving Lambert's problem, gives the launch windows and the cost of a classical transfer. Then the low-thrust cruise from Earth to Venus, with decreasing mass and a search for the departure date that brings the probe to its rendezvous with the planet. Finally the capture, a descending spiral around Venus down to the science orbit.",
+      },
+      {
+        fr: "Un premier résultat : l'orbite de Vénus est inclinée de 3,4° sur celle de la Terre. Sans corriger ce plan pendant la croisière, la sonde passe à plusieurs millions de kilomètres de la planète, bien au-delà de sa sphère d'influence. Le projet est en cours : il reste à intégrer les caractéristiques définitives du propulseur et à finaliser le bilan de masse.",
+        en: "A first result: Venus's orbit is tilted by 3.4° relative to Earth's. Without correcting this plane during the cruise, the probe passes several million kilometres from the planet, far outside its sphere of influence. The project is ongoing: the final thruster characteristics still have to be included and the mass budget completed.",
+      },
+    ],
+    facts: [
+      { label: { fr: "Destination", en: "Destination" }, value: { fr: "Vénus, orbite circulaire", en: "Venus, circular orbit" } },
+      { label: { fr: "Propulsion", en: "Propulsion" }, value: { fr: "Électrique, poussée continue", en: "Electric, continuous thrust" } },
+      { label: { fr: "Méthodes", en: "Methods" }, value: { fr: "Lambert, intégration à poussée faible", en: "Lambert, low-thrust integration" } },
+    ],
+    tags: tg("Python", "propulsion électrique|electric propulsion", "Lambert", "porkchop", "mécanique spatiale|space mechanics"),
+    image: "/images/projects/mission-venus/croisiere.jpg",
+    imageFit: "contain",
+    imageCredit: { fr: "Croisière à poussée faible de la Terre (bleu) à Vénus (orange), vue de dessus : premiers calculs", en: "Low-thrust cruise from Earth (blue) to Venus (orange), top view: first computations" },
+    images: [
+      { src: "/images/projects/mission-venus/porkchop.jpg", caption: { fr: "Diagramme porkchop Terre–Vénus : énergie de départ et vitesse d'arrivée selon la date et la durée du transfert", en: "Earth–Venus porkchop plot: departure energy and arrival speed versus date and transfer duration" } },
+      { src: "/images/projects/mission-venus/capture.jpg", caption: { fr: "Spirale de capture autour de Vénus jusqu'à l'orbite scientifique", en: "Capture spiral around Venus down to the science orbit" } },
+    ],
+  },
+  {
+    slug: "conception-lanceur",
+    title: { fr: "Un lanceur pour une orbite héliosynchrone", en: "A launcher for a Sun-synchronous orbit" },
+    kind: { fr: "Projet de conception de lanceurs", en: "Launcher design project" },
+    period: { fr: "Novembre 2026", en: "November 2026" },
+    status: "done",
+    description: {
+      fr: "Dimensionner le lanceur le plus léger possible pour placer un satellite de 1 870 kg du DLR sur une orbite héliosynchrone à 567 km.",
+      en: "Sizing the lightest possible launcher to place a 1,870 kg DLR satellite on a 567 km Sun-synchronous orbit.",
+    },
+    content: [
+      {
+        fr: "Une orbite héliosynchrone garde la même orientation par rapport au Soleil, grâce à l'aplatissement de la Terre qui fait tourner son plan. À 567 km, elle impose une inclinaison de 97,7°, donc un tir vers le sud-ouest, contre la rotation de la Terre. Sur les quatre bases proposées, Cap Canaveral est écartée car elle survolerait la terre ; nous avons retenu Vandenberg, la moins chère, avec un azimut de 189,4°. Avec les pertes, le lanceur doit fournir 9 299 m/s.",
+        en: "A Sun-synchronous orbit keeps the same orientation relative to the Sun, thanks to the Earth's flattening, which rotates its plane. At 567 km, it requires a 97.7° inclination, hence a launch towards the south-west, against the Earth's rotation. Of the four proposed launch sites, Cape Canaveral is ruled out because it would fly over land; we chose Vandenberg, the cheapest, with a 189.4° azimuth. Including losses, the launcher must deliver 9,299 m/s.",
+      },
+      {
+        fr: "Nous avons écrit en Python un programme d'étagement optimal par la méthode des multiplicateurs de Lagrange, validé sur les exercices du cours, puis étendu aux contraintes du projet : bornes sur les masses de structure, règle d'équilibre entre étages et masse maximale au décollage. Il compare les douze architectures possibles, de deux et trois étages, avec poudre, kérosène ou hydrogène.",
+        en: "We wrote a Python program for optimal staging with the Lagrange multiplier method, validated on the course exercises, then extended to the project constraints: bounds on structural masses, the equilibrium rule between stages and a maximum lift-off mass. It compares the twelve possible architectures, with two and three stages, using solid propellant, kerosene or hydrogen.",
+      },
+      {
+        fr: "Le meilleur lanceur a trois étages : un premier étage oxygène-kérosène, puis deux étages oxygène-hydrogène. Il pèse 51 t au décollage, 2,4 fois moins que la meilleure solution à deux étages. La règle d'équilibre fixe la taille du premier étage pour seulement 0,44 t de plus. L'orbite obtenue tombe à quelques mètres et 0,001° de la cible, et le simulateur du projet a validé la mission.",
+        en: "The best launcher has three stages: a liquid oxygen-kerosene first stage, then two liquid oxygen-hydrogen stages. It weighs 51 t at lift-off, 2.4 times less than the best two-stage solution. The equilibrium rule sets the size of the first stage at a cost of only 0.44 t. The resulting orbit lands within a few metres and 0.001° of the target, and the project simulator validated the mission.",
+      },
+    ],
+    facts: [
+      { label: { fr: "Orbite", en: "Orbit" }, value: { fr: "567 km, inclinaison 97,7°", en: "567 km, 97.7° inclination" } },
+      { label: { fr: "Charge utile", en: "Payload" }, value: { fr: "1 870 kg", en: "1,870 kg" } },
+      { label: { fr: "Lanceur retenu", en: "Chosen launcher" }, value: { fr: "3 étages, 51,0 t au décollage", en: "3 stages, 51.0 t at lift-off" } },
+      { label: { fr: "ΔV propulsif", en: "Propulsive ΔV" }, value: { fr: "9 299 m/s", en: "9,299 m/s" } },
+      { label: { fr: "Équipe", en: "Team" }, value: { fr: "Binôme, avec Maëlle Calligaro", en: "Pair, with Maëlle Calligaro" } },
+    ],
+    tags: tg("Python", "étagement|staging", "Lagrange", "orbite héliosynchrone|Sun-synchronous orbit", "mécanique spatiale|space mechanics"),
+    image: "/images/projects/conception-lanceur/rendu-ksp.jpg",
+    imageCredit: { fr: "Rendu illustratif du lanceur dans Kerbal Space Program : proportions et ergols non représentatifs", en: "Illustrative rendering of the launcher in Kerbal Space Program: proportions and propellants not representative"  },
+    images: [
+      { src: "/images/projects/conception-lanceur/orbite-trace.jpg", caption: { fr: "L'orbite obtenue sur une journée et sa trace au sol depuis Vandenberg", en: "The resulting orbit over one day and its ground track from Vandenberg" } },
+    ],
+    documents: [
+      { name: { fr: "Rapport (en anglais)", en: "Report" }, url: "/documents/conception-lanceur/Rapport_conception_lanceur.pdf" },
     ],
   },
   {
@@ -260,23 +430,36 @@ export const projects: Project[] = [
         en: "BORÉALIS extends my internship: before aiming at a satellite, the Calern optical ground station can practise on a slower target. A rocket flies for a few tens of seconds under strong accelerations; a balloon climbs for two to three hours up to 25–30 km, with almost no vibration. It is the ideal target to align and track.",
       },
       {
-        fr: "Pour le centre spatial universitaire, le ballon portera des coins de cube visés par le laser de la station, une carte radio et la carte SPINO. Pour AeroIPSA, il mesurera l'atmosphère : rayonnement cosmique secondaire avec un tube Geiger-Müller, rayons X avec une photodiode PIN, champ magnétique, et filmera tout le vol.",
-        en: "For the university space centre, the balloon will carry corner-cube reflectors targeted by the station's laser, a radio board and the SPINO board. For AeroIPSA, it will measure the atmosphere: secondary cosmic rays with a Geiger-Müller tube, X-rays with a PIN photodiode, the magnetic field, and film the whole flight.",
+        fr: "Pour le centre spatial universitaire, la nacelle emporte des coins de cube visés par le laser de la station et la carte radio SPINO. Pour AeroIPSA, elle mesure le rayonnement ionisant en fonction de l'altitude avec un petit spectromètre (cristal CsI(Tl) couplé à un photomultiplicateur silicium), enregistre la pression, la température et l'attitude de la nacelle, et filme tout le vol avec trois caméras 4K : une vers le ballon jusqu'à son éclatement, une vers l'horizon et une vers une mascotte fixée au bout d'une perche.",
+        en: "For the university space centre, the gondola carries corner-cube reflectors targeted by the station's laser and the SPINO radio board. For AeroIPSA, it measures ionising radiation versus altitude with a small spectrometer (a CsI(Tl) crystal coupled to a silicon photomultiplier), records pressure, temperature and gondola attitude, and films the whole flight with three 4K cameras: one on the balloon until it bursts, one on the horizon and one on a mascot at the end of a pole.",
       },
       {
-        fr: "Le projet a été accepté par l'association en septembre 2026, avec un budget de 1 500 € pour la plateforme et les expériences. Je le porte avec Nathan Deliot et Yahia Taia ; nous recrutons l'équipe et préparons l'inscription auprès du CNES et de Planète Sciences.",
-        en: "The association approved the project in September 2026, with a €1,500 budget for the platform and experiments. I lead it with Nathan Deliot and Yahia Taia; we are recruiting the team and preparing the registration with CNES and Planète Sciences.",
+        fr: "La nacelle suit l'architecture Nanolab Academy du CNES, dérivée des standards CubeSat et PC104 : les cartes électroniques s'empilent sur des tiges filetées en inox, dans une enveloppe isolée en polystyrène extrudé. Le premier prototype a été imprimé en 3D (PLA et ASA) et ses parois découpées au laser. Le bilan de masse prévisionnel donne environ 960 g, loin de la limite de 1,8 kg.",
+        en: "The gondola follows CNES's Nanolab Academy architecture, derived from the CubeSat and PC104 standards: the electronic boards stack on stainless steel threaded rods, inside an extruded polystyrene insulating shell. The first prototype was 3D-printed (PLA and ASA) with laser-cut walls. The preliminary mass budget gives about 960 g, well below the 1.8 kg limit.",
+      },
+      {
+        fr: "Côté radio, notre liaison LoRa à 433 MHz et celle du CSU doivent partager une seule antenne : elles émettent à tour de rôle grâce à un commutateur RF. Un bilan de liaison sous MATLAB a permis de choisir l'antenne, souple pour résister à l'atterrissage, avec plus de 18 dB de marge jusqu'à 300 km de distance quand le ballon est à 30 km.",
+        en: "On the radio side, our 433 MHz LoRa link and the CSU's must share a single antenna: they transmit in turn through an RF switch. A MATLAB link budget was used to choose the antenna, flexible to survive the landing, with more than 18 dB of margin up to 300 km away when the balloon is at 30 km.",
+      },
+      {
+        fr: "Le projet a été accepté par l'association en septembre 2026, avec un budget de 1 500 €. Je le co-dirige avec Nathan Deliot et Yahia Taia : l'équipe compte maintenant douze étudiants répartis en quatre pôles (mécanique, électronique, radio et logiciel, gestion de projet), et j'y travaille aussi sur la conception mécanique. Le dossier de définition a été rédigé en novembre 2026 ; viennent ensuite le routage des cartes sous EasyEDA, puis les essais au froid et en vibrations avant le vol.",
+        en: "The association approved the project in September 2026, with a €1,500 budget. I co-lead it with Nathan Deliot and Yahia Taia: the team now has twelve students in four groups (mechanics, electronics, radio and software, project management), and I also work on the mechanical design. The definition file was written in November 2026; next come board routing in EasyEDA, then cold and vibration tests before the flight.",
       },
     ],
     facts: [
       { label: { fr: "Altitude visée", en: "Target altitude" }, value: { fr: "25 à 30 km", en: "25–30 km" } },
       { label: { fr: "Durée de vol", en: "Flight time" }, value: { fr: "2 à 3 h", en: "2–3 h" } },
-      { label: { fr: "Nacelle", en: "Gondola" }, value: { fr: "≤ 1,8 kg", en: "≤ 1.8 kg" } },
-      { label: { fr: "Mon rôle", en: "My role" }, value: { fr: "Co-responsable du projet", en: "Project co-lead" } },
+      { label: { fr: "Nacelle", en: "Gondola" }, value: { fr: "≈ 960 g prévus, limite 1,8 kg", en: "≈ 960 g planned, 1.8 kg limit" } },
+      { label: { fr: "Équipe", en: "Team" }, value: { fr: "12 étudiants, 4 pôles", en: "12 students, 4 groups" } },
+      { label: { fr: "Mon rôle", en: "My role" }, value: { fr: "Co-responsable du projet, conception mécanique", en: "Project co-lead, mechanical design" } },
     ],
     tags: tg("ballon|balloon", "liaison optique|optical link", "capteurs|sensors", "gestion de projet|project management"),
     image: "/images/projects/borealis/plateau-calern.jpg",
     imageCredit: { fr: "Le plateau de Calern, site de lancement envisagé", en: "The Calern plateau, the planned launch site" },
+    images: [
+      { src: "/images/projects/borealis/synoptique.jpg", caption: { fr: "Synoptique électronique de la nacelle : cartes EPS, expérience, radio, caméra et SPINO sur le bus PC104", en: "Gondola electronics block diagram: EPS, experiment, radio, camera and SPINO boards on the PC104 bus" } },
+      { src: "/images/projects/borealis/marge-liaison.jpg", caption: { fr: "Marge de la liaison radio en fonction de la distance, pour trois puissances d'émission et trois antennes", en: "Radio link margin versus distance, for three transmit powers and three antennas" } },
+    ],
   },
   {
     slug: "2007-vw266",
@@ -1349,12 +1532,12 @@ export const projectThemes: { id: string; title: T; slugs: string[] }[] = [
   {
     id: "astronomie",
     title: { fr: "Astronomie et mécanique céleste", en: "Astronomy and celestial mechanics" },
-    slugs: ["2007-vw266", "gaia-606", "estimation-trajectoire", "trou-noir", "trou-de-ver"],
+    slugs: ["trou-de-ver", "2007-vw266", "gaia-606", "estimation-trajectoire", "trou-noir"],
   },
   {
     id: "missions",
     title: { fr: "Missions spatiales et rentrée atmosphérique", en: "Space missions and atmospheric entry" },
-    slugs: ["rentree-atmospherique", "neptune"],
+    slugs: ["conception-lanceur", "rentree-atmospherique", "neptune"],
   },
   {
     id: "propulsion",

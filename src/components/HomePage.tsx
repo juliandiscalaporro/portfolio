@@ -19,12 +19,12 @@ import { ui } from "@/lib/ui";
 
 const closing = {
   fr: {
-    title: "Vous encadrez un stage de recherche en astrophysique en 2027 ?",
-    text: "Je cherche un stage de six mois, de février à août 2027, en mécanique céleste, astrométrie ou dynamique orbitale, avec l'idée de poursuivre en doctorat.",
+    title: "Vous travaillez sur les exoplanètes ou la dynamique orbitale ?",
+    text: "À partir de mars 2027, je fais mon stage de fin d'études au laboratoire Lagrange, à l'Observatoire de la Côte d'Azur, avec l'objectif de poursuivre en thèse. Je serai ravi d'échanger avec vous.",
   },
   en: {
-    title: "Supervising an astrophysics research internship in 2027?",
-    text: "I am looking for a six-month internship, February to August 2027, in celestial mechanics, astrometry or orbital dynamics, with a PhD in view.",
+    title: "Working on exoplanets or orbital dynamics?",
+    text: "From March 2027, I am doing my final-year internship at the Lagrange laboratory, Observatoire de la Côte d'Azur, with a PhD in view. I would be glad to hear from you.",
   },
 };
 
