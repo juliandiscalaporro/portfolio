@@ -186,8 +186,12 @@ export const projects: Project[] = [
         en: "First result, on the observational side: in 2016 the clustering rested on six objects and had only a 1.5% chance of being random. With the 32 objects with reliable orbits in the December 2026 JPL catalogue (semi-major axis beyond 250 AU), it is no longer significant: chance would produce it about one time in five.",
       },
       {
-        fr: "Côté simulation, la planète 9 n'a pas d'effet visible sur les objets à 100 UA. Au-delà d'environ 250 UA, elle bloque l'orientation de la plupart des orbites, qui cessent de tourner. Sur les objets détachés connus suivis pendant 100 millions d'années, l'alignement actuel se disperse en 50 à 60 millions d'années sans planète 9, alors qu'il se maintient avec elle. Prochaine étape : tester si les biais des relevés suffisent à expliquer ce qu'on observe.",
-        en: "On the simulation side, Planet Nine has no visible effect on objects at 100 AU. Beyond about 250 AU, it locks the orientation of most orbits, which stop rotating. For the known detached objects followed over 100 million years, the present clustering fades within 50 to 60 million years without Planet Nine, while it holds with it. Next step: testing whether survey biases are enough to explain what we observe.",
+        fr: "Côté simulation, la planète 9 n'a presque pas d'effet sur les objets à 100 UA. Au-delà d'environ 250 UA, son influence devient comparable à celle des planètes géantes. Sur les objets détachés connus, suivis pendant 100 millions d'années, elle ne fige pas les orbites une par une, contrairement à notre première intuition, mais elle maintient leur alignement d'ensemble. Sans elle, il se disperse en 60 millions d'années environ, avant de remonter en partie. Elle double aussi le nombre d'objets déstabilisés : 6 sur 23, contre 3 sans elle.",
+        en: "On the simulation side, Planet Nine has almost no effect on objects at 100 AU. Beyond about 250 AU, its influence becomes comparable to that of the giant planets. For the known detached objects, followed over 100 million years, it does not freeze individual orbits, contrary to our first intuition, but it does maintain their overall clustering. Without it, the clustering fades within about 60 million years, before partly recovering. It also doubles the number of destabilised objects: 6 out of 23, against 3 without it.",
+      },
+      {
+        fr: "Notre rapport, rédigé en décembre 2026, ne permet donc ni de confirmer ni d'exclure la planète 9. Le résultat reste fragile : une seule configuration de la planète a été testée, et les trajectoires qui la frôlent sont chaotiques. Les suites possibles sont de simuler des clones de chaque objet, d'atteindre le milliard d'années avec un intégrateur symplectique et de quantifier les biais des relevés.",
+        en: "Our report, written in December 2026, therefore neither confirms nor rules out Planet Nine. The result remains fragile: only one configuration of the planet was tested, and trajectories that graze it are chaotic. Possible next steps are simulating clones of each object, reaching a billion years with a symplectic integrator, and quantifying the survey biases.",
       },
     ],
     facts: [
@@ -241,8 +245,12 @@ export const projects: Project[] = [
         en: "Nine RANS computations (k-ω SST model) sweep the angle of attack from −4° to 16° and the speed from 150 to 463 km/h. The whole setup is automated with Java macros, and each case restarts from the previous one. Switching to a half model and parallel computing cut the time per iteration by three: the nine cases run in about 4 h.",
       },
       {
-        fr: "La pente de portance obtenue est à 4 % de la théorie de l'aile d'allongement fini. Le décrochage commence vers 15–16°, et la finesse maximale, environ 15, est atteinte vers 4°. À 220 km/h et 4°, l'avion porte 10 kN, soit à peu près son poids : le point de vol du premier vol est bien retrouvé. La deuxième partie, en cours, étudie l'effet de sol, avec un sol mobile placé à 3 m, 1 m puis 0,3 m sous l'avion.",
-        en: "The lift slope is within 4% of finite-wing theory. Stall begins around 15–16°, and the maximum lift-to-drag ratio, about 15, is reached near 4°. At 220 km/h and 4°, the aircraft produces 10 kN of lift, roughly its weight: the first-flight conditions are recovered. The second part, in progress, studies ground effect, with a moving ground placed 3 m, 1 m and then 0.3 m below the aircraft.",
+        fr: "La pente de portance obtenue est à 4 % de la théorie de l'aile d'allongement fini. Le décrochage commence vers 15–16°, et la finesse maximale, environ 15, est atteinte vers 4°. À 220 km/h et 4°, l'avion porte 10 kN, soit à peu près son poids : le point de vol du premier vol est bien retrouvé.",
+        en: "The lift slope is within 4% of finite-wing theory. Stall begins around 15–16°, and the maximum lift-to-drag ratio, about 15, is reached near 4°. At 220 km/h and 4°, the aircraft produces 10 kN of lift, roughly its weight: the first-flight conditions are recovered.",
+      },
+      {
+        fr: "J'ai ensuite étudié l'effet de sol, à incidence nulle, avec un sol mobile placé à 3 m, 1 m puis 0,3 m sous l'avion. La traînée baisse à mesure que l'avion descend, d'environ 9 % à 0,3 m par rapport au vol libre, et la finesse passe de 13,9 à 16,4. C'est ce qui fait « flotter » un avion à l'arrondi. À 1 m et 3 m, les variations de portance restent du même ordre que l'incertitude du calcul.",
+        en: "I then studied ground effect, at zero angle of attack, with a moving ground placed 3 m, 1 m and then 0.3 m below the aircraft. Drag decreases as the aircraft gets lower, by about 9% at 0.3 m compared with free flight, and the lift-to-drag ratio rises from 13.9 to 16.4. This is what makes an aircraft float during the flare. At 1 m and 3 m, the lift variations stay within the uncertainty of the computation.",
       },
     ],
     facts: [
@@ -250,6 +258,7 @@ export const projects: Project[] = [
       { label: { fr: "Pente de portance", en: "Lift slope" }, value: { fr: "0,091 /° (5,2 /rad)", en: "0.091 /° (5.2 /rad)" } },
       { label: { fr: "Finesse maximale", en: "Max lift-to-drag" }, value: { fr: "≈ 15, vers 4°", en: "≈ 15, near 4°" } },
       { label: { fr: "CL maximal", en: "Max CL" }, value: { fr: "≈ 1,4, vers 15–16°", en: "≈ 1.4, near 15–16°" } },
+      { label: { fr: "Effet de sol à 0,3 m", en: "Ground effect at 0.3 m" }, value: { fr: "Traînée −9 %, finesse 16,4", en: "Drag −9%, lift-to-drag 16.4" } },
     ],
     tags: tg("STAR-CCM+", "CFD", "RANS", "k-ω SST", "CATIA V5", "Java", "aérodynamique|aerodynamics"),
     image: "/images/projects/microjet/cp-iso.jpg",
@@ -259,6 +268,7 @@ export const projects: Project[] = [
       { src: "/images/projects/microjet/polaire.jpg", caption: { fr: "Polaire de l'avion à 220 km/h", en: "Aircraft drag polar at 220 km/h" } },
       { src: "/images/projects/microjet/vitesse.jpg", caption: { fr: "Vitesse dans le plan de symétrie, 4° et 220 km/h", en: "Velocity in the symmetry plane, 4° and 220 km/h" } },
       { src: "/images/projects/microjet/maillage.jpg", caption: { fr: "Maillage polyédrique autour du fuselage, avec les couches de prismes", en: "Polyhedral mesh around the fuselage, with the prism layers" } },
+      { src: "/images/projects/microjet/effet-sol.jpg", caption: { fr: "Effet de sol : portance et traînée selon la hauteur rapportée à l'envergure", en: "Ground effect: lift and drag versus height relative to wingspan" } },
     ],
     documents: [
       { name: { fr: "Rapport, partie I", en: "Report, part I (French)" }, url: "/documents/microjet/Rapport_microjet_partie1.pdf" },
@@ -310,8 +320,8 @@ export const projects: Project[] = [
     period: { fr: "2026 – 2027", en: "2026 – 2027" },
     status: "ongoing",
     description: {
-      fr: "Concevoir la trajectoire d'une sonde qui rejoint Vénus avec un moteur ionique : peu de poussée, beaucoup de patience, et un rendez-vous à ne pas manquer.",
-      en: "Designing the trajectory of a probe that reaches Venus with an ion engine: little thrust, a lot of patience, and a rendezvous not to miss.",
+      fr: "Concevoir la trajectoire d'une sonde qui rejoint Vénus avec un propulseur électrique : peu de poussée, beaucoup de patience, et un rendez-vous à ne pas manquer.",
+      en: "Designing the trajectory of a probe that reaches Venus with an electric thruster: little thrust, a lot of patience, and a rendezvous not to miss.",
     },
     content: [
       {
@@ -323,22 +333,83 @@ export const projects: Project[] = [
         en: "We wrote the computation chain in Python, in three steps. First an impulsive reference: a porkchop plot, computed by solving Lambert's problem, gives the launch windows and the cost of a classical transfer. Then the low-thrust cruise from Earth to Venus, with decreasing mass and a search for the departure date that brings the probe to its rendezvous with the planet. Finally the capture, a descending spiral around Venus down to the science orbit.",
       },
       {
-        fr: "Un premier résultat : l'orbite de Vénus est inclinée de 3,4° sur celle de la Terre. Sans corriger ce plan pendant la croisière, la sonde passe à plusieurs millions de kilomètres de la planète, bien au-delà de sa sphère d'influence. Le projet est en cours : il reste à intégrer les caractéristiques définitives du propulseur et à finaliser le bilan de masse.",
-        en: "A first result: Venus's orbit is tilted by 3.4° relative to Earth's. Without correcting this plane during the cruise, the probe passes several million kilometres from the planet, far outside its sphere of influence. The project is ongoing: the final thruster characteristics still have to be included and the mass budget completed.",
+        fr: "Un premier résultat : l'orbite de Vénus est inclinée de 3,4° sur celle de la Terre. Sans corriger ce plan pendant la croisière, la sonde passe à plusieurs millions de kilomètres de la planète, bien au-delà de sa sphère d'influence.",
+        en: "A first result: Venus's orbit is tilted by 3.4° relative to Earth's. Without correcting this plane during the cruise, the probe passes several million kilometres from the planet, far outside its sphere of influence.",
+      },
+      {
+        fr: "Nous avons aussi conçu le moteur : un propulseur à effet Hall au xénon, visant 310 mN de poussée. La géométrie est dessinée sous CATIA V5. Le circuit magnétique doit créer un champ radial de 20 mT au bord de sortie du canal et presque rien près de l'anode. Nous l'avons calculé avec un solveur écrit en Python, puis recalculé sous COMSOL : les deux profils diffèrent de moins de 1 %. Ce calcul a fait changer la CAO de base, car les noyaux de 20 mm de diamètre approchaient de la saturation du fer ; nous retenons 26 mm.",
+        en: "We also designed the engine: a xenon Hall-effect thruster aiming for 310 mN of thrust. The geometry is drawn in CATIA V5. The magnetic circuit must create a 20 mT radial field at the channel exit and almost none near the anode. We computed it with a solver written in Python, then again in COMSOL: the two profiles differ by less than 1%. This computation changed the initial design, because the 20 mm diameter cores were close to iron saturation; we settled on 26 mm.",
+      },
+      {
+        fr: "Enfin, nous avons suivi 60 000 ions xénon dans le champ électrique calculé. Environ 96 % sortent dans le jet, à 21 km/s en moyenne, et la poussée recalculée est d'environ 300 mN, proche des 310 visés. Le point faible est l'érosion : au rythme estimé, 5 mm de paroi dureraient environ 4 300 h, moins que la durée de poussée nécessaire. Le projet est en cours : il reste à traiter cette durée de vie et à figer la masse de la sonde et l'impulsion spécifique.",
+        en: "Finally, we tracked 60,000 xenon ions through the computed electric field. About 96% leave in the plume, at 21 km/s on average, and the recomputed thrust is about 300 mN, close to the 310 target. The weak point is erosion: at the estimated rate, 5 mm of wall would last about 4,300 h, less than the thrusting time required. The project is ongoing: this lifetime still has to be addressed, and the probe mass and specific impulse settled.",
       },
     ],
     facts: [
       { label: { fr: "Destination", en: "Destination" }, value: { fr: "Vénus, orbite circulaire", en: "Venus, circular orbit" } },
-      { label: { fr: "Propulsion", en: "Propulsion" }, value: { fr: "Électrique, poussée continue", en: "Electric, continuous thrust" } },
-      { label: { fr: "Méthodes", en: "Methods" }, value: { fr: "Lambert, intégration à poussée faible", en: "Lambert, low-thrust integration" } },
+      { label: { fr: "Propulsion", en: "Propulsion" }, value: { fr: "Propulseur à effet Hall, xénon", en: "Hall-effect thruster, xenon" } },
+      { label: { fr: "Poussée", en: "Thrust" }, value: { fr: "310 mN visés, ≈ 300 mN recalculés", en: "310 mN target, ≈ 300 mN recomputed" } },
+      { label: { fr: "Champ magnétique", en: "Magnetic field" }, value: { fr: "20 mT à la sortie du canal", en: "20 mT at the channel exit" } },
+      { label: { fr: "Méthodes", en: "Methods" }, value: { fr: "Lambert, poussée faible, magnétostatique, suivi d'ions", en: "Lambert, low thrust, magnetostatics, ion tracking" } },
     ],
-    tags: tg("Python", "propulsion électrique|electric propulsion", "Lambert", "porkchop", "mécanique spatiale|space mechanics"),
-    image: "/images/projects/mission-venus/croisiere.jpg",
-    imageFit: "contain",
-    imageCredit: { fr: "Croisière à poussée faible de la Terre (bleu) à Vénus (orange), vue de dessus : premiers calculs", en: "Low-thrust cruise from Earth (blue) to Venus (orange), top view: first computations" },
+    tags: tg("Python", "COMSOL", "CATIA V5", "STK", "propulsion électrique|electric propulsion", "effet Hall|Hall effect", "Lambert", "porkchop", "mécanique spatiale|space mechanics"),
+    image: "/images/projects/mission-venus/hall-eclate.jpg",
+    imageCredit: { fr: "Vue éclatée de notre propulseur à effet Hall, à partir de la CAO CATIA", en: "Exploded view of our Hall-effect thruster, from the CATIA model" },
     images: [
+      { src: "/images/projects/mission-venus/hall-coupe.jpg", caption: { fr: "Le propulseur en coupe : canal en nitrure de bore (blanc), anode (jaune), bobines (orange), cathode (rouge)", en: "Cutaway of the thruster: boron nitride channel (white), anode (yellow), coils (orange), cathode (red)" } },
+      { src: "/images/projects/mission-venus/hall-champ.jpg", caption: { fr: "Carte du champ magnétique et lignes de champ, premier dimensionnement en Python", en: "Magnetic field map and field lines, first sizing in Python" } },
+      { src: "/images/projects/mission-venus/hall-validation.jpg", caption: { fr: "Champ radial le long du canal : notre solveur Python (ligne) et COMSOL (points)", en: "Radial field along the channel: our Python solver (line) and COMSOL (dots)" } },
+      { src: "/images/projects/mission-venus/hall-ions.jpg", caption: { fr: "Trajectoires d'ions xénon accélérés par le potentiel du plasma", en: "Paths of xenon ions accelerated by the plasma potential" } },
+      { src: "/images/projects/mission-venus/croisiere.jpg", caption: { fr: "Croisière à poussée faible de la Terre (bleu) à Vénus (orange), vue de dessus : premiers calculs", en: "Low-thrust cruise from Earth (blue) to Venus (orange), top view: first computations" } },
       { src: "/images/projects/mission-venus/porkchop.jpg", caption: { fr: "Diagramme porkchop Terre–Vénus : énergie de départ et vitesse d'arrivée selon la date et la durée du transfert", en: "Earth–Venus porkchop plot: departure energy and arrival speed versus date and transfer duration" } },
       { src: "/images/projects/mission-venus/capture.jpg", caption: { fr: "Spirale de capture autour de Vénus jusqu'à l'orbite scientifique", en: "Capture spiral around Venus down to the science orbit" } },
+    ],
+    videos: ["/images/projects/mission-venus/propulseur-hall-film.mp4"],
+  },
+  {
+    slug: "booster-reutilisable",
+    title: { fr: "Faire revenir un booster", en: "Bringing a booster back" },
+    kind: { fr: "Projet personnel", en: "Personal project" },
+    period: { fr: "Décembre 2026", en: "December 2026" },
+    status: "ongoing",
+    description: {
+      fr: "Simuler sous MATLAB le vol complet d'un premier étage réutilisable de type Falcon 9, du décollage au retour sur le pas de tir ou sur une barge.",
+      en: "Simulating in MATLAB the full flight of a Falcon 9-type reusable first stage, from lift-off to its return to the launch site or a barge.",
+    },
+    content: [
+      {
+        fr: "Un booster qui revient enchaîne cinq manœuvres : il se retourne, freine pour repartir vers la côte, rallume ses moteurs pour protéger sa structure à la rentrée, se guide avec ses ailettes, puis se pose avec le minimum d'ergols. J'ai écrit un simulateur qui calcule toute la mission, avec une Terre ronde en rotation, et qui amène aussi le deuxième étage en orbite.",
+        en: "A returning booster chains five manoeuvres: it flips, burns to head back towards the coast, relights its engines to protect its structure during entry, steers with its grid fins, then lands on as little propellant as possible. I wrote a simulator that computes the whole mission, with a round rotating Earth, and also takes the second stage to orbit.",
+      },
+      {
+        fr: "Le modèle est calé sur des données publiques. J'ai ajusté la montée sur la télémétrie du vol CRS-16 de SpaceX : l'écart moyen est de 31 m/s en vitesse et de 0,8 km en altitude. Pour un atterrissage sur barge, le simulateur donne 16,4 t de charge utile en orbite basse, dans la plage publiée pour Falcon 9. Un balayage des réglages montre qu'une trajectoire plus couchée et une réserve d'ergols au plus juste font gagner 1,6 t quand le booster revient au pas de tir.",
+        en: "The model is calibrated on public data. I fitted the ascent to the telemetry of SpaceX's CRS-16 flight: the typical gap is 31 m/s in speed and 0.8 km in altitude. For a barge landing, the simulator gives 16.4 t of payload to low Earth orbit, within the range published for Falcon 9. A sweep of the settings shows that a flatter trajectory and a tighter propellant reserve gain 1.6 t when the booster returns to the launch site.",
+      },
+      {
+        fr: "Le plus instructif a été d'ajouter l'attitude du booster. À forte pression dynamique, l'incliner pour corriger sa position le pousse du mauvais côté : la force aérodynamique dépasse celle des moteurs. Il a fallu inverser la commande dans cette phase. J'ai aussi testé un atterrissage planifié par optimisation convexe (G-FOLD), qui économise 10 % d'ergols sur le dernier allumage dans le modèle sans attitude.",
+        en: "The most instructive part was adding the booster's attitude. At high dynamic pressure, tilting it to correct its position pushes it the wrong way: the aerodynamic force exceeds that of the engines. The command had to be reversed in this phase. I also tested a landing planned by convex optimisation (G-FOLD), which saves 10% of the propellant of the final burn in the model without attitude.",
+      },
+      {
+        fr: "Pour juger de la robustesse, je fais varier au hasard le vent, l'atmosphère, la masse et la poussée : 26 atterrissages sur 30 réussissent. Les quatre échecs viennent d'allumages trop loin de la cible. Le passage en 3D est en cours. Il a déjà révélé une dérive de 5,4 km due à la rotation de la Terre, corrigée en imposant le cap ; l'atterrissage 3D avec attitude complète n'est pas encore au point.",
+        en: "To assess robustness, I randomly vary wind, atmosphere, mass and thrust: 26 landings out of 30 succeed. The four failures come from ignitions too far from the target. The move to 3D is in progress. It has already revealed a 5.4 km drift caused by the Earth's rotation, corrected by holding the heading; the 3D landing with full attitude does not work reliably yet.",
+      },
+    ],
+    facts: [
+      { label: { fr: "Modèle", en: "Model" }, value: { fr: "2D avec attitude, version 3D en cours", en: "2D with attitude, 3D version in progress" } },
+      { label: { fr: "Calage", en: "Calibration" }, value: { fr: "Télémétrie du vol CRS-16", en: "CRS-16 flight telemetry" } },
+      { label: { fr: "Charge utile, barge", en: "Payload, barge" }, value: { fr: "16,4 t à 200 km", en: "16.4 t to 200 km" } },
+      { label: { fr: "Monte-Carlo", en: "Monte Carlo" }, value: { fr: "26 atterrissages réussis sur 30", en: "26 successful landings out of 30" } },
+    ],
+    tags: tg("MATLAB", "guidage|guidance", "optimisation convexe|convex optimisation", "Monte-Carlo|Monte Carlo", "lanceurs réutilisables|reusable launchers"),
+    image: "/images/projects/booster-reutilisable/trajectoire.jpg",
+    imageFit: "contain",
+    imageCredit: { fr: "Montée et retour au pas de tir ; en pointillés, le deuxième étage continue vers l'orbite", en: "Ascent and return to the launch site; the dashed line is the second stage continuing to orbit" },
+    images: [
+      { src: "/images/projects/booster-reutilisable/grandeurs.jpg", caption: { fr: "Altitude, vitesse, pression dynamique, flux thermique et poussée pendant le vol", en: "Altitude, speed, dynamic pressure, heat flux and thrust during the flight" } },
+      { src: "/images/projects/booster-reutilisable/telemetrie-crs16.jpg", caption: { fr: "Modèle ajusté (couleur) et télémétrie du vol CRS-16 (noir)", en: "Fitted model (colour) and CRS-16 flight telemetry (black)" } },
+      { src: "/images/projects/booster-reutilisable/optimisation.jpg", caption: { fr: "Charge utile et marge d'ergols selon la réserve et la pente à la séparation", en: "Payload and propellant margin versus reserve and flight path angle at separation" } },
+      { src: "/images/projects/booster-reutilisable/gfold.jpg", caption: { fr: "Atterrissage : guidage classique (bleu) et optimisation convexe G-FOLD (rouge)", en: "Landing: classical guidance (blue) and G-FOLD convex optimisation (red)" } },
+      { src: "/images/projects/booster-reutilisable/monte-carlo.jpg", caption: { fr: "Trente atterrissages avec des conditions tirées au hasard", en: "Thirty landings with randomly drawn conditions" } },
     ],
   },
   {
