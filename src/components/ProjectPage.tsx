@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import BoosterScene from "@/components/BoosterScene";
 import Lightbox, { type Media } from "@/components/Lightbox";
 import { Header, Footer } from "@/components/SiteChrome";
 import { projects, tr, type Lang } from "@/data/portfolio";
@@ -65,7 +66,9 @@ export default function ProjectPage({ lang, slug }: { lang: Lang; slug: string }
           )}
         </header>
 
-        {project.image && (
+        {project.scene === "booster" && project.image && <BoosterScene lang={lang} poster={project.image} />}
+
+        {project.image && !project.scene && (
           <figure className="mt-14">
             <div className={`relative aspect-[16/9] overflow-hidden rounded-[3px] ${project.imageFit === "contain" ? "bg-white" : "bg-raised"}`}>
               <Image src={project.image} alt={tr(project.title, lang)} fill priority sizes="100vw" className={project.imageFit === "contain" ? "object-contain p-4" : "object-cover"} />

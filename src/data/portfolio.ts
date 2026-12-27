@@ -154,6 +154,7 @@ export type Project = {
   imageFit?: "cover" | "contain";
   images?: { src: string; caption?: T }[];
   videos?: string[];
+  scene?: "booster"; // scène 3D interactive à la place de l'image principale
   documents?: Document[];
 };
 
@@ -371,45 +372,52 @@ export const projects: Project[] = [
     title: { fr: "Faire revenir un booster", en: "Bringing a booster back" },
     kind: { fr: "Projet personnel", en: "Personal project" },
     period: { fr: "Décembre 2026", en: "December 2026" },
-    status: "ongoing",
+    status: "done",
     description: {
       fr: "Simuler sous MATLAB le vol complet d'un premier étage réutilisable de type Falcon 9, du décollage au retour sur le pas de tir ou sur une barge.",
       en: "Simulating in MATLAB the full flight of a Falcon 9-type reusable first stage, from lift-off to its return to the launch site or a barge.",
     },
     content: [
       {
-        fr: "Un booster qui revient enchaîne cinq manœuvres : il se retourne, freine pour repartir vers la côte, rallume ses moteurs pour protéger sa structure à la rentrée, se guide avec ses ailettes, puis se pose avec le minimum d'ergols. J'ai écrit un simulateur qui calcule toute la mission, avec une Terre ronde en rotation, et qui amène aussi le deuxième étage en orbite.",
-        en: "A returning booster chains five manoeuvres: it flips, burns to head back towards the coast, relights its engines to protect its structure during entry, steers with its grid fins, then lands on as little propellant as possible. I wrote a simulator that computes the whole mission, with a round rotating Earth, and also takes the second stage to orbit.",
+        fr: "Un booster qui revient enchaîne cinq manœuvres : il se retourne, freine pour repartir vers la côte, rallume ses moteurs pour protéger sa structure à la rentrée, se guide avec ses ailettes, puis se pose avec le peu d'ergols qui lui reste. Le simulateur calcule toute la mission en trois dimensions, avec une Terre en rotation et l'orientation du booster autour de ses trois axes, et amène aussi le deuxième étage en orbite. Sans vent, le booster se pose à 28 cm de sa cible.",
+        en: "A returning booster chains five manoeuvres: it flips, burns to head back towards the coast, relights its engines to protect its structure during entry, steers with its grid fins, then lands on what little propellant is left. The simulator computes the whole mission in three dimensions, with a rotating Earth and the booster's orientation about its three axes, and also takes the second stage to orbit. Without wind, the booster lands 28 cm from its target.",
       },
       {
-        fr: "Le modèle est calé sur des données publiques. J'ai ajusté la montée sur la télémétrie du vol CRS-16 de SpaceX : l'écart moyen est de 31 m/s en vitesse et de 0,8 km en altitude. Pour un atterrissage sur barge, le simulateur donne 16,4 t de charge utile en orbite basse, dans la plage publiée pour Falcon 9. Un balayage des réglages montre qu'une trajectoire plus couchée et une réserve d'ergols au plus juste font gagner 1,6 t quand le booster revient au pas de tir.",
-        en: "The model is calibrated on public data. I fitted the ascent to the telemetry of SpaceX's CRS-16 flight: the typical gap is 31 m/s in speed and 0.8 km in altitude. For a barge landing, the simulator gives 16.4 t of payload to low Earth orbit, within the range published for Falcon 9. A sweep of the settings shows that a flatter trajectory and a tighter propellant reserve gain 1.6 t when the booster returns to the launch site.",
+        fr: "Le modèle est calé sur des données publiques. La montée est ajustée sur la télémétrie du vol CRS-16 de SpaceX : l'écart moyen est de 31 m/s en vitesse et de 0,8 km en altitude. Pour un atterrissage sur barge, le simulateur donne 16,4 t de charge utile en orbite basse, dans la plage des charges emportées par Falcon 9. Un balayage des réglages montre qu'une trajectoire plus couchée et une réserve d'ergols au plus juste font gagner 1,6 t quand le booster revient au pas de tir.",
+        en: "The model is calibrated on public data. The ascent is fitted to the telemetry of SpaceX's CRS-16 flight: the typical gap is 31 m/s in speed and 0.8 km in altitude. For a barge landing, the simulator gives 16.4 t of payload to low Earth orbit, within the range Falcon 9 has carried. A sweep of the settings shows that a flatter trajectory and a tighter propellant reserve gain 1.6 t when the booster returns to the launch site.",
       },
       {
-        fr: "Le plus instructif a été d'ajouter l'attitude du booster. À forte pression dynamique, l'incliner pour corriger sa position le pousse du mauvais côté : la force aérodynamique dépasse celle des moteurs. Il a fallu inverser la commande dans cette phase. J'ai aussi testé un atterrissage planifié par optimisation convexe (G-FOLD), qui économise 10 % d'ergols sur le dernier allumage dans le modèle sans attitude.",
-        en: "The most instructive part was adding the booster's attitude. At high dynamic pressure, tilting it to correct its position pushes it the wrong way: the aerodynamic force exceeds that of the engines. The command had to be reversed in this phase. I also tested a landing planned by convex optimisation (G-FOLD), which saves 10% of the propellant of the final burn in the model without attitude.",
+        fr: "Le plus instructif a été l'orientation du booster. À forte pression dynamique, l'incliner pour corriger sa position le pousse du mauvais côté : la force de l'air dépasse celle des moteurs. Le guidage doit donc inverser sa commande, et même trois fois pendant le dernier allumage, car l'extinction de deux moteurs rebat les cartes en plein vol. Un atterrissage planifié par optimisation convexe (G-FOLD) économise 10 % d'ergols, mais seulement dans le modèle sans attitude : il ignore cette inversion.",
+        en: "The most instructive part was the booster's orientation. At high dynamic pressure, tilting it to correct its position pushes it the wrong way: the force of the air exceeds that of the engines. The guidance therefore has to reverse its command, three times during the final burn, because shutting down two engines changes the balance in mid-flight. A landing planned by convex optimisation (G-FOLD) saves 10% of the propellant, but only in the model without attitude: it knows nothing of this reversal.",
       },
       {
-        fr: "Pour juger de la robustesse, je fais varier au hasard le vent, l'atmosphère, la masse et la poussée : 26 atterrissages sur 30 réussissent. Les quatre échecs viennent d'allumages trop loin de la cible. Le passage en 3D est en cours. Il a déjà révélé une dérive de 5,4 km due à la rotation de la Terre, corrigée en imposant le cap ; l'atterrissage 3D avec attitude complète n'est pas encore au point.",
-        en: "To assess robustness, I randomly vary wind, atmosphere, mass and thrust: 26 landings out of 30 succeed. The four failures come from ignitions too far from the target. The move to 3D is in progress. It has already revealed a 5.4 km drift caused by the Earth's rotation, corrected by holding the heading; the 3D landing with full attitude does not work reliably yet.",
+        fr: "Pour juger de la robustesse, le vent, l'atmosphère, la masse et la poussée sont tirés au hasard : 16 atterrissages 3D sur 21 réussissent. Tous passent jusqu'à 8 m/s de vent, et les échecs commencent vers 9 m/s. Les 21 écarts sont orientés sous le vent, signe que le guidage garde un défaut systématique. Le rapport explique le modèle, les échecs qui l'ont fait progresser et ce qu'il reste à corriger.",
+        en: "To assess robustness, wind, atmosphere, mass and thrust are drawn at random: 16 out of 21 3D landings succeed. All of them work up to 8 m/s of wind, and failures begin around 9 m/s. All 21 misses point downwind, a sign that the guidance still has a systematic flaw. The report explains the model, the failures that made it progress and what remains to be fixed.",
       },
     ],
     facts: [
-      { label: { fr: "Modèle", en: "Model" }, value: { fr: "2D avec attitude, version 3D en cours", en: "2D with attitude, 3D version in progress" } },
+      { label: { fr: "Modèle", en: "Model" }, value: { fr: "3D, attitude trois axes (quaternions)", en: "3D, three-axis attitude (quaternions)" } },
       { label: { fr: "Calage", en: "Calibration" }, value: { fr: "Télémétrie du vol CRS-16", en: "CRS-16 flight telemetry" } },
       { label: { fr: "Charge utile, barge", en: "Payload, barge" }, value: { fr: "16,4 t à 200 km", en: "16.4 t to 200 km" } },
-      { label: { fr: "Monte-Carlo", en: "Monte Carlo" }, value: { fr: "26 atterrissages réussis sur 30", en: "26 successful landings out of 30" } },
+      { label: { fr: "Atterrissage sans vent", en: "Landing without wind" }, value: { fr: "0,28 m de la cible", en: "0.28 m from the target" } },
+      { label: { fr: "Monte-Carlo 3D", en: "3D Monte Carlo" }, value: { fr: "16 atterrissages réussis sur 21", en: "16 successful landings out of 21" } },
     ],
-    tags: tg("MATLAB", "guidage|guidance", "optimisation convexe|convex optimisation", "Monte-Carlo|Monte Carlo", "lanceurs réutilisables|reusable launchers"),
-    image: "/images/projects/booster-reutilisable/trajectoire.jpg",
-    imageFit: "contain",
-    imageCredit: { fr: "Montée et retour au pas de tir ; en pointillés, le deuxième étage continue vers l'orbite", en: "Ascent and return to the launch site; the dashed line is the second stage continuing to orbit" },
+    tags: tg("MATLAB", "guidage|guidance", "quaternions", "optimisation convexe|convex optimisation", "Monte-Carlo|Monte Carlo", "lanceurs réutilisables|reusable launchers"),
+    image: "/images/projects/booster-reutilisable/couverture.jpg",
+    imageCredit: { fr: "Image de la vidéo : le booster pendant son dernier allumage. Positions et orientation sont calculées ; le dessin du booster est illustratif", en: "Frame from the video: the booster during its final burn. Positions and orientation are computed; the drawing of the booster is illustrative" },
     images: [
-      { src: "/images/projects/booster-reutilisable/grandeurs.jpg", caption: { fr: "Altitude, vitesse, pression dynamique, flux thermique et poussée pendant le vol", en: "Altitude, speed, dynamic pressure, heat flux and thrust during the flight" } },
+      { src: "/images/projects/booster-reutilisable/trajectoire.jpg", caption: { fr: "Les deux façons de revenir : au pas de tir ou sur une barge, à 524 km", en: "The two ways back: to the launch site or to a barge, 524 km away" } },
+      { src: "/images/projects/booster-reutilisable/grandeurs.jpg", caption: { fr: "Altitude, vitesse, pression dynamique et masse. Phases propulsées : 1 montée, 2 boostback, 3 entry burn, 4 landing burn", en: "Altitude, speed, dynamic pressure and mass. Powered phases: 1 ascent, 2 boostback, 3 entry burn, 4 landing burn" } },
+      { src: "/images/projects/booster-reutilisable/inversion.jpg", caption: { fr: "Pendant le dernier allumage, l'effet d'une inclinaison change trois fois de sens", en: "During the final burn, the effect of a tilt changes direction three times" } },
+      { src: "/images/projects/booster-reutilisable/monte-carlo.jpg", caption: { fr: "Vingt et un atterrissages avec des conditions tirées au hasard : l'écart grandit avec le vent et part toujours sous le vent", en: "Twenty-one landings with randomly drawn conditions: the miss grows with the wind and always points downwind" } },
       { src: "/images/projects/booster-reutilisable/telemetrie-crs16.jpg", caption: { fr: "Modèle ajusté (couleur) et télémétrie du vol CRS-16 (noir)", en: "Fitted model (colour) and CRS-16 flight telemetry (black)" } },
-      { src: "/images/projects/booster-reutilisable/optimisation.jpg", caption: { fr: "Charge utile et marge d'ergols selon la réserve et la pente à la séparation", en: "Payload and propellant margin versus reserve and flight path angle at separation" } },
+      { src: "/images/projects/booster-reutilisable/optimisation.jpg", caption: { fr: "Charge utile selon la réserve d'ergols, pour quatre pentes à la séparation", en: "Payload versus propellant reserve, for four flight path angles at separation" } },
       { src: "/images/projects/booster-reutilisable/gfold.jpg", caption: { fr: "Atterrissage : guidage classique (bleu) et optimisation convexe G-FOLD (rouge)", en: "Landing: classical guidance (blue) and G-FOLD convex optimisation (red)" } },
-      { src: "/images/projects/booster-reutilisable/monte-carlo.jpg", caption: { fr: "Trente atterrissages avec des conditions tirées au hasard", en: "Thirty landings with randomly drawn conditions" } },
+    ],
+    videos: ["/images/projects/booster-reutilisable/booster-mission.mp4"],
+    scene: "booster",
+    documents: [
+      { name: { fr: "Rapport (13 pages)", en: "Report (13 pages, French)" }, url: "/documents/booster-reutilisable/Rapport_booster_reutilisable.pdf" },
     ],
   },
   {
@@ -1623,7 +1631,7 @@ export const projectThemes: { id: string; title: T; slugs: string[] }[] = [
   {
     id: "missions",
     title: { fr: "Missions spatiales et rentrée atmosphérique", en: "Space missions and atmospheric entry" },
-    slugs: ["conception-lanceur", "rentree-atmospherique", "neptune"],
+    slugs: ["booster-reutilisable", "conception-lanceur", "rentree-atmospherique", "neptune"],
   },
   {
     id: "propulsion",
