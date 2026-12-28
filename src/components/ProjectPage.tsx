@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import BoosterScene from "@/components/BoosterScene";
+import BureauScene from "@/components/BureauScene";
 import Lightbox, { type Media } from "@/components/Lightbox";
 import { Header, Footer } from "@/components/SiteChrome";
 import { projects, tr, type Lang } from "@/data/portfolio";
@@ -67,6 +68,7 @@ export default function ProjectPage({ lang, slug }: { lang: Lang; slug: string }
         </header>
 
         {project.scene === "booster" && project.image && <BoosterScene lang={lang} poster={project.image} />}
+        {project.scene === "bureau" && project.image && <BureauScene lang={lang} poster={project.image} />}
 
         {project.image && !project.scene && (
           <figure className="mt-14">

@@ -154,7 +154,7 @@ export type Project = {
   imageFit?: "cover" | "contain";
   images?: { src: string; caption?: T }[];
   videos?: string[];
-  scene?: "booster"; // scène 3D interactive à la place de l'image principale
+  scene?: "booster" | "bureau"; // scène 3D interactive à la place de l'image principale
   documents?: Document[];
 };
 
@@ -366,6 +366,53 @@ export const projects: Project[] = [
       { src: "/images/projects/mission-venus/capture.jpg", caption: { fr: "Spirale de capture autour de Vénus jusqu'à l'orbite scientifique", en: "Capture spiral around Venus down to the science orbit" } },
     ],
     videos: ["/images/projects/mission-venus/propulseur-hall-film.mp4"],
+  },
+  {
+    slug: "fusee-bureau",
+    title: { fr: "Poser une fusée sur mon bureau", en: "Landing a rocket on my desk" },
+    kind: { fr: "Projet personnel", en: "Personal project" },
+    period: { fr: "Décembre 2026", en: "December 2026" },
+    status: "done",
+    description: {
+      fr: "Une fusée de 53 cm, simulée en 3D, qui repère son bureau avec une caméra et s'y pose toute seule, sans jamais connaître sa position exacte.",
+      en: "A 53 cm rocket, simulated in 3D, that finds a desk with its camera and lands on it by itself, without ever knowing its exact position.",
+    },
+    content: [
+      {
+        fr: "Une fusée qui se pose est un balai tenu en équilibre par le bas : sans correction permanente, elle bascule. Celle-ci pèse 1,2 kg et tient en l'air grâce à une turbine électrique orientable. Elle est lâchée de travers, environ un mètre au-dessus du bureau et jusqu'à 45 cm de côté. Pour se diriger, elle n'a que deux sens : une centrale inertielle, rapide mais qui dérive, et une caméra, précise mais lente.",
+        en: "A landing rocket is a broom balanced from below: without constant correction, it topples. This one weighs 1.2 kg and hovers on a steerable electric fan. It is released at an angle, about one metre above the desk and up to 45 cm to the side. To find its way it has only two senses: an inertial unit, fast but drifting, and a camera, accurate but slow.",
+      },
+      {
+        fr: "La caméra voit de vraies images, rendues en 3D, floutées par le mouvement et bruitées. OpenCV y cherche treize repères AprilTag posés sur le bureau : les grands servent de loin, les petits prennent le relais près du sol. Un filtre de Kalman fusionne leurs positions avec les mesures inertielles, puis une commande LQR suit une trajectoire douce jusqu'à 10 cm du bureau. La fusée ne descend ensuite que si elle est bien centrée.",
+        en: "The camera sees actual images, rendered in 3D, blurred by motion and noisy. OpenCV searches them for thirteen AprilTag markers laid on the desk: the large ones work from afar, the small ones take over near the surface. A Kalman filter merges their positions with the inertial measurements, then an LQR controller follows a smooth trajectory down to 10 cm above the desk. From there, the rocket only descends if it is well centred.",
+      },
+      {
+        fr: "Le piège est le retard. Une image met 48 ms à être exploitée : quand la mesure arrive, la fusée a déjà bougé. Le filtre revient donc à l'instant de la prise de vue, corrige sa position passée, puis rejoue les mesures inertielles jusqu'au présent. Avec le même réglage mais sans ce retour en arrière, 29 vols d'essai sur 30 échouent. Un filtre qui se fie beaucoup moins à la caméra rattrape une partie du problème : 19 vols réussis sur 24.",
+        en: "The trap is delay. An image takes 48 ms to be processed: by the time the measurement arrives, the rocket has already moved. So the filter goes back to the moment the picture was taken, corrects its past position, then replays the inertial measurements up to the present. With the same tuning but without this step back, 29 test flights out of 30 fail. A filter that trusts the camera much less recovers part of the loss: 19 successful flights out of 24.",
+      },
+      {
+        fr: "Sur 500 vols où la masse, la poussée, le vent et les défauts des capteurs sont tirés au hasard, 497 se posent debout à moins de 5 cm du centre, avec un écart médian de 1,4 cm. Les trois échecs ont la même cause : au moment du lâcher, la tuyère cachait la cible à la caméra, et la fusée est partie à l'aveugle. L'autre limite apparaît quand on triple toutes les erreurs : 19 vols sur 30 réussissent encore. Ces chiffres valent pour le modèle : ses paramètres sont plausibles, mais aucun n'a été mesuré sur une vraie fusée.",
+        en: "Over 500 flights with random mass, thrust, wind and sensor errors, 497 land upright within 5 cm of the centre, with a median miss of 1.4 cm. The three failures share one cause: at release, the nozzle hid the target from the camera, and the rocket set off blind. The other limit shows when every error is tripled: 19 flights out of 30 still succeed. These figures hold for the model: its parameters are plausible, but none has been measured on a real rocket.",
+      },
+    ],
+    facts: [
+      { label: { fr: "Fusée", en: "Rocket" }, value: { fr: "53 cm, 1,2 kg, turbine orientable", en: "53 cm, 1.2 kg, steerable fan" } },
+      { label: { fr: "Capteurs", en: "Sensors" }, value: { fr: "Caméra à 31 Hz, centrale inertielle à 250 Hz", en: "31 Hz camera, 250 Hz inertial unit" } },
+      { label: { fr: "Estimation", en: "Estimation" }, value: { fr: "Filtre de Kalman, retard compensé", en: "Kalman filter, delay compensated" } },
+      { label: { fr: "Monte-Carlo", en: "Monte Carlo" }, value: { fr: "497 atterrissages réussis sur 500", en: "497 successful landings out of 500" } },
+      { label: { fr: "Écart à la cible", en: "Distance to target" }, value: { fr: "1,4 cm (médiane), 3,8 cm au plus pour les vols réussis", en: "1.4 cm (median), 3.8 cm at most for successful flights" } },
+    ],
+    tags: tg("Python", "MuJoCo", "OpenCV", "filtre de Kalman|Kalman filter", "commande LQR|LQR control", "vision par ordinateur|computer vision", "Monte-Carlo|Monte Carlo"),
+    image: "/images/projects/fusee-bureau/couverture.jpg",
+    images: [
+      { src: "/images/projects/fusee-bureau/camera.jpg", caption: { fr: "Ce que voit la fusée à 45 cm du bureau : les treize repères sont reconnus, et la tuyère masque le bord gauche", en: "What the rocket sees 45 cm above the desk: all thirteen markers are recognised, and the nozzle hides the left edge" } },
+      { src: "/images/projects/fusee-bureau/trajectoires.jpg", caption: { fr: "Soixante vols, lâchés à des endroits différents, convergent vers la cible", en: "Sixty flights released from different places converge on the target" } },
+      { src: "/images/projects/fusee-bureau/points-de-pose.jpg", caption: { fr: "Où se posent ces soixante vols, vus de dessus", en: "Where these sixty flights land, seen from above" } },
+      { src: "/images/projects/fusee-bureau/retard.jpg", caption: { fr: "Réussite selon le retard de la caméra, compensé ou ignoré : 30 vols par point (500 pour le retard réel de 48 ms, compensé), barres d'incertitude à 95 %", en: "Success rate versus camera delay, compensated (blue) or ignored (gold): 30 flights per point (500 for the actual 48 ms delay, compensated), 95% error bars" } },
+      { src: "/images/projects/fusee-bureau/robustesse.jpg", caption: { fr: "Réussite quand toutes les erreurs et perturbations sont amplifiées, avec incertitude à 95 %", en: "Success rate when every error and disturbance is amplified, with 95% uncertainty" } },
+    ],
+    videos: ["/images/projects/fusee-bureau/atterrissage.mp4"],
+    scene: "bureau",
   },
   {
     slug: "booster-reutilisable",
@@ -1646,7 +1693,7 @@ export const projectThemes: { id: string; title: T; slugs: string[] }[] = [
   {
     id: "modelisation",
     title: { fr: "Modélisation, calcul et automatique", en: "Modelling, computation and control" },
-    slugs: ["equation-chaleur", "elements-finis", "dynamique-aeronefs", "optimisation-convexe", "statistiques", "analyse-harmonique"],
+    slugs: ["fusee-bureau", "equation-chaleur", "elements-finis", "dynamique-aeronefs", "optimisation-convexe", "statistiques", "analyse-harmonique"],
   },
 ];
 
