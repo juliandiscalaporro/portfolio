@@ -943,6 +943,64 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "collisions-galaxies",
+    title: { fr: "Faire entrer des galaxies en collision", en: "Making galaxies collide" },
+    kind: { fr: "Projet personnel", en: "Personal project" },
+    period: { fr: "Décembre 2026", en: "December 2026" },
+    status: "done",
+    description: {
+      fr: "Jusqu'à 304 000 particules qui s'attirent toutes entre elles : une simulation en Python de quatre collisions de galaxies, pour voir comment la gravité étire les disques, en arrache des étoiles, puis fait fusionner les noyaux.",
+      en: "Up to 304,000 particles all attracting one another: a Python simulation of four galaxy collisions, to see how gravity stretches the disks, tears stars away, then merges the cores.",
+    },
+    content: [
+      {
+        fr: "Quand deux galaxies se rencontrent, leurs étoiles ne se percutent presque jamais : elles sont trop espacées. C'est la gravité qui fait tout. Elle tire plus fort sur le bord proche d'un disque que sur le bord éloigné, et cette différence, la marée, étire la galaxie en longs bras. Chaque galaxie du modèle a un disque d'étoiles, un bulbe et un halo de matière noire, et toutes les particules s'attirent. Un arbre de Barnes-Hut évite de calculer chaque paire : un groupe lointain compte comme une seule masse.",
+        en: "When two galaxies meet, their stars almost never hit each other: they are too far apart. Gravity does everything. It pulls harder on the near side of a disk than on the far side, and this difference, the tide, stretches the galaxy into long arms. Each model galaxy has a stellar disk, a bulge and a dark matter halo, and every particle attracts the others. A Barnes-Hut tree avoids computing every pair: a distant group counts as a single mass.",
+      },
+      {
+        fr: "Dans le cas principal, deux spirales identiques se croisent une première fois après 292 millions d'années, à 733 km/s, s'éloignent jusqu'à 71 kpc, puis reviennent et fusionnent à 1,5 milliard d'années. À la fin, 11 % des étoiles de disque se trouvent à plus de 30 kpc du centre, mais aucune n'a été éjectée pour de bon. Les deux disques en rotation sont devenus un sphéroïde aux mouvements désordonnés, proche d'une galaxie elliptique.",
+        en: "In the main case, two identical spirals first pass each other after 292 million years, at 733 km/s, move apart to 71 kpc, then fall back and merge at 1.5 billion years. At the end, 11% of the disk stars lie more than 30 kpc from the centre, but none has been ejected for good. The two rotating disks have become a spheroid with disordered motions, close to an elliptical galaxy.",
+      },
+      {
+        fr: "Pour fusionner, les galaxies doivent se débarrasser du moment cinétique de leur orbite. C'est la matière noire qui l'absorbe : à la fin, les halos en portent 93 %. Sans halo, les galaxies fusionnent aussi, mais ce sont les disques qui encaissent, et environ un tiers de leurs étoiles se retrouve dispersé. Le sens de rotation compte également : pour un passage à une douzaine de kpc, faire tourner les disques à l'envers de l'orbite fait tomber le pic d'étoiles arrachées de 10,6 % à 1,6 %.",
+        en: "To merge, the galaxies must get rid of their orbital angular momentum. Dark matter absorbs it: by the end, the halos carry 93% of it. Without halos, the galaxies still merge, but the disks take the hit, and about a third of their stars end up scattered. The direction of rotation matters too: for a pass at about twelve kpc, spinning the disks against the orbit cuts the peak of torn-away stars from 10.6% to 1.6%.",
+      },
+      {
+        fr: "Trois autres rencontres complètent l'étude : une petite galaxie avalée par une grande, une collision frontale qui lance un anneau comme celui de la Roue de Chariot, et la Voie lactée face à Andromède, à partir des vitesses mesurées par Hubble. Cette dernière donne un premier passage dans 3,7 milliards d'années et une fusion dans 5,1, mais c'est un scénario possible, pas une prédiction : les études récentes estiment la probabilité de fusion entre 50 et 90 %.",
+        en: "Three other encounters complete the study: a small galaxy swallowed by a large one, a head-on collision that launches a ring like the Cartwheel's, and the Milky Way facing Andromeda, starting from velocities measured by Hubble. The latter gives a first pass in 3.7 billion years and a merger in 5.1, but it is a possible scenario, not a prediction: recent studies put the merger probability between 50 and 90%.",
+      },
+      {
+        fr: "Le modèle a ses limites : ni gaz ni naissance d'étoiles, et un seul tirage par configuration. L'énergie totale est conservée à mieux que 1 %, sauf sans halo (3,5 %). Refaire le calcul avec trois fois moins de particules ne déplace la fusion que de 10 millions d'années.",
+        en: "The model has its limits: no gas, no star formation, and a single random draw per configuration. Total energy is conserved to better than 1%, except without halos (3.5%). Repeating the computation with three times fewer particles shifts the merger by only 10 million years.",
+      },
+    ],
+    facts: [
+      { label: { fr: "Particules", en: "Particles" }, value: { fr: "Jusqu'à 304 000, étoiles et matière noire", en: "Up to 304,000, stars and dark matter" } },
+      { label: { fr: "Méthode", en: "Method" }, value: { fr: "Arbre de Barnes-Hut, intégrateur saute-mouton", en: "Barnes-Hut tree, leapfrog integrator" } },
+      { label: { fr: "Simulations", en: "Simulations" }, value: { fr: "4 scénarios et 6 variantes", en: "4 scenarios and 6 variants" } },
+      { label: { fr: "Fusion", en: "Merger" }, value: { fr: "1,5 milliard d'années pour deux spirales égales", en: "1.5 billion years for two equal spirals" } },
+      { label: { fr: "Énergie", en: "Energy" }, value: { fr: "Conservée à 0,9 % près dans le cas principal", en: "Conserved to 0.9% in the main case" } },
+    ],
+    tags: tg("Python", "Numba", "N-corps|N-body", "Barnes-Hut", "dynamique galactique|galactic dynamics", "matière noire|dark matter"),
+    image: "/images/projects/collisions-galaxies/couverture.jpg",
+    imageCredit: {
+      fr: "Deux spirales 140 millions d'années après leur premier croisement. Une couleur par galaxie ; la matière noire n'est pas affichée",
+      en: "Two spirals 140 million years after their first pass. One colour per galaxy; dark matter is not shown",
+    },
+    images: [
+      { src: "/images/projects/collisions-galaxies/chronologie.jpg", caption: { fr: "Le cas principal, de l'approche à la fusion (Ga : milliards d'années)", en: "The main case, from approach to merger (Ga: billion years)" } },
+      { src: "/images/projects/collisions-galaxies/anneau.jpg", caption: { fr: "Collision frontale : l'onde de densité forme un anneau qui s'étend à environ 95 km/s", en: "Head-on collision: the density wave forms a ring expanding at about 95 km/s" } },
+      { src: "/images/projects/collisions-galaxies/andromede.jpg", caption: { fr: "La Voie lactée (bleu) et Andromède (orange) dans 3,9 milliards d'années, selon ce scénario", en: "The Milky Way (blue) and Andromeda (orange) 3.9 billion years from now, in this scenario" } },
+      { src: "/images/projects/collisions-galaxies/orbite.jpg", caption: { fr: "Distance et vitesse relative des deux noyaux : avec des halos rigides, les galaxies repartiraient", en: "Distance and relative speed of the two cores: with rigid halos, the galaxies would fly apart" } },
+      { src: "/images/projects/collisions-galaxies/moment-cinetique.jpg", caption: { fr: "Le moment cinétique passe de l'orbite aux halos de matière noire", en: "Angular momentum moves from the orbit (solid) to the dark matter halos (dashed)" } },
+      { src: "/images/projects/collisions-galaxies/comparaison.jpg", caption: { fr: "Six variantes comparées à la référence : distance des noyaux, et part des étoiles à plus de 30 kpc", en: "Six variants compared with the reference: core distance, and share of stars beyond 30 kpc" } },
+    ],
+    videos: ["/images/projects/collisions-galaxies/collisions.mp4"],
+    documents: [
+      { name: { fr: "Rapport (10 pages)", en: "Report (10 pages, French)" }, url: "/documents/collisions-galaxies/Rapport_collisions_galaxies.pdf" },
+    ],
+  },
+  {
     slug: "trou-noir",
     title: { fr: "Simuler un trou noir", en: "Simulating a black hole" },
     kind: { fr: "Projet personnel", en: "Personal project" },
@@ -1673,7 +1731,7 @@ export const projectThemes: { id: string; title: T; slugs: string[] }[] = [
   {
     id: "astronomie",
     title: { fr: "Astronomie et mécanique céleste", en: "Astronomy and celestial mechanics" },
-    slugs: ["trou-de-ver", "2007-vw266", "gaia-606", "estimation-trajectoire", "trou-noir"],
+    slugs: ["collisions-galaxies", "trou-de-ver", "2007-vw266", "gaia-606", "estimation-trajectoire", "trou-noir"],
   },
   {
     id: "missions",
